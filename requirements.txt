@@ -1,0 +1,9 @@
+# Windows and macOS
+PySide6-Essentials>=6.7
+# certificates for the update check in the packaged app
+certifi>=2024.2
+
+# macOS: windows of other apps (Accessibility) and the list of windows on screen
+pyobjc-framework-Cocoa>=10.0 ; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices>=10.0 ; sys_platform == "darwin"
+pyobjc-framework-Quartz>=10.0 ; sys_platform == "darwin"

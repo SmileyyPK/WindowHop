@@ -156,7 +156,13 @@ class Engine:
         if len(items) < 2:
             return [action(i) for i in items]
         with ThreadPoolExecutor(min(8, len(items))) as pool:
-            return list(pool.map(action, items))
+            return list(pool.map(self._in_session(action), items))
+
+    def _in_session(self, action: Callable) -> Callable:
+        def wrapped(item):
+            with self.backend.session():
+                return action(item)
+        return wrapped
 
     def _place(self, targets: list[tuple[Window, Rect, bool]]) -> list[tuple[str, str]]:
         by_app: dict[int, list] = {}

@@ -42,7 +42,7 @@ def pretty(text: str, mac: Optional[bool] = None) -> str:
         return text
     name = NAMES.get(key, key.upper())
     if sys.platform == "darwin" if mac is None else mac:
-        return "".join(MAC_SYMBOLS[m] for m in mods) + (" " if len(name) > 1 else "") + name
+        return " ".join([MAC_SYMBOLS[m] for m in mods] + [name])
     return "+".join([{"cmd": "Win"}.get(m, m.title()) for m in mods] + [name])
 
 

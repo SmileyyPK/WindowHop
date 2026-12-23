@@ -13,6 +13,7 @@ from typing import Any, Optional
 
 import AppKit
 import ApplicationServices as AS
+import objc
 import Quartz
 
 from ..geometry import Display, Rect
@@ -53,6 +54,9 @@ class MacBackend(Backend):
         self._tokens: dict[Any, str] = {}  # AXUIElement compares by window, so it works as a key
         self._lock = threading.Lock()
         self._next = 0
+
+    def session(self):
+        return objc.autorelease_pool()
 
     # ---------- access ----------
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from dataclasses import dataclass
 from typing import Any, Optional
 
@@ -36,6 +37,10 @@ class Window:
 
 class Backend:
     hides_apps = False   # macOS can hide a whole app at once, without an animation per window
+
+    def session(self):
+        """Wraps work done in a background thread."""
+        return nullcontext()
 
     def displays(self) -> list[Display]:
         raise NotImplementedError

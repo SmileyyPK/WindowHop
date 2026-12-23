@@ -10,7 +10,7 @@ from PySide6.QtWidgets import QComboBox, QFrame, QHBoxLayout, QPushButton, QScro
 
 from .. import __version__, autostart, system
 from ..config import Config
-from ..hotkeys import key_name, parse, pretty
+from ..hotkeys import blocks_letter, key_name, parse, pretty
 from ..i18n import LANGUAGE_NAMES, t
 from ..theme import font
 from .common import Switch, brand_icon, label
@@ -23,7 +23,7 @@ class HotkeyButton(QPushButton):
 
     recording = Signal(bool)
     recorded = Signal(str)
-    refused = Signal()
+    refused = Signal(str)   # what to tell the user
 
     def __init__(self, value: str) -> None:
         super().__init__(pretty(value))
@@ -73,9 +73,12 @@ class HotkeyButton(QPushButton):
             parse(text)
         except ValueError:
             self._stop()
-            self.refused.emit()
+            self.refused.emit(t("set.hotkey.bad", super=SUPER))
             return
         self._stop()
+        if blocks_letter(text):
+            self.refused.emit(t("set.hotkey.letter", keys=pretty(text)))
+            return
         self.recorded.emit(text)
 
 
@@ -147,7 +150,7 @@ class Settings(QWidget):
         self.hotkey = HotkeyButton(self.config.get("hotkey"))
         self.hotkey.recording.connect(self.hotkey_recording)
         self.hotkey.recorded.connect(self._new_hotkey)
-        self.hotkey.refused.connect(lambda: self._hotkey_problem(t("set.hotkey.bad", super=SUPER)))
+        self.hotkey.refused.connect(self._hotkey_problem)
         self._row(t("set.hotkey"), self.hotkey)
         self.hotkey_error = label(size=12, kind="error", wrap=True)
         self.hotkey_error.hide()

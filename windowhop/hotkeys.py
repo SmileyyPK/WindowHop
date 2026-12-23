@@ -46,6 +46,13 @@ def pretty(text: str, mac: Optional[bool] = None) -> str:
     return "+".join([{"cmd": "Win"}.get(m, m.title()) for m in mods] + [name])
 
 
+def blocks_letter(text: str, windows: Optional[bool] = None) -> bool:
+    """On Windows the right Alt key is Ctrl+Alt, so some shortcuts would make Polish letters impossible to type."""
+    mods, key = parse(text)
+    return (sys.platform == "win32" if windows is None else windows) and "ctrl" in mods and "alt" in mods and \
+        "cmd" not in mods and key in "acelnosxz"
+
+
 def key_name(native: int) -> Optional[str]:
     """Key name for the code Qt reports as nativeVirtualKey."""
     return next((name for name, code in KEYS.items() if code == native), None)

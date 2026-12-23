@@ -10,7 +10,7 @@ from windowhop import i18n
 from windowhop.app import App
 from windowhop.config import Config
 from windowhop.geometry import Rect
-from windowhop.hotkeys import parse, pretty
+from windowhop.hotkeys import blocks_letter, parse, pretty
 from windowhop.model import Store, Workspace
 from windowhop.ui import editor as editor_module
 from windowhop.ui.editor import Editor, apply
@@ -241,3 +241,8 @@ def test_shortcut_text():
         with pytest.raises(ValueError):
             parse(bad)
     assert pretty("ctrl+alt+w", mac=False) == "Ctrl+Alt+W" and pretty("ctrl+alt+w", mac=True) == "⌃ ⌥ W"
+
+
+def test_shortcuts_that_would_block_polish_letters():
+    assert blocks_letter("ctrl+alt+n", windows=True) and not blocks_letter("ctrl+alt+n", windows=False)
+    assert not blocks_letter("ctrl+alt+d", windows=True)

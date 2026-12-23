@@ -14,7 +14,7 @@ from typing import Any, Dict, Optional
 
 DEFAULTS: Dict[str, Any] = {
     "language": "en",
-    "hotkey": "ctrl+alt+w",
+    "hotkey": "ctrl+alt+d",
     "clear_others": True,       # minimize windows that are not in the workspace
     "remember": True,           # save moved windows when leaving a workspace
     "number_keys": False,       # Ctrl+Alt+1…9 switch directly

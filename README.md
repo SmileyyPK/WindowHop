@@ -26,7 +26,7 @@ More apps: **https://smileyypk.github.io/**
 
 | Keys | What they do |
 |---|---|
-| **Ctrl + Alt + W** (⌃ ⌥ W) | Open WindowHop from anywhere (you can change it) |
+| **Ctrl + Alt + D** (⌃ ⌥ D) | Open WindowHop from anywhere (you can change it) |
 | **Enter** | Switch to the selected workspace |
 | **← ↑ ↓ →** or typing | Choose a workspace, or find it by name or app |
 | **Ctrl + 1…9** (⌘ 1…9) | Switch to a workspace by number |
@@ -78,9 +78,9 @@ WindowHop then lives in the menu bar (macOS) or the notification area (Windows).
 ## 🧭 How to use it
 
 1. Open the apps you need for one task and arrange their windows.
-2. Press **Ctrl + Alt + W** and choose **Save this desktop**. Name it and untick the windows that do not belong.
+2. Press **Ctrl + Alt + D** and choose **Save this desktop**. Name it and untick the windows that do not belong.
 3. Do the same for another task. A window may belong to several workspaces and have a different place in each.
-4. Press **Ctrl + Alt + W** and **Enter** to hop. The workspace you are not in is already selected, so with two of them
+4. Press **Ctrl + Alt + D** and **Enter** to hop. The workspace you are not in is already selected, so with two of them
    the same keys take you there and back.
 
 <img src="assets/screenshots/new-workspace.jpg" width="420" alt="Saving a new workspace">
@@ -93,7 +93,7 @@ have now. Right-click an island for the same actions.
 | Setting | Default | What it does |
 |---|---|---|
 | Language | English | English or Polish |
-| Shortcut | Ctrl + Alt + W | Click and press the new keys |
+| Shortcut | Ctrl + Alt + D | Click and press the new keys |
 | Switch directly with Ctrl + Alt + 1…9 | off | Hops without opening the window |
 | Minimize the other windows | on | On macOS, apps without any window in the workspace are hidden, which is faster |
 | Remember moved windows | on | Saves the layout when you leave a workspace |

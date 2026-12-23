@@ -1,0 +1,32 @@
+name: tests
+
+# Unit tests on both systems, plus real window switching on Windows
+# (macOS runners cannot give the Accessibility permission, so there it runs locally).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Real windows
+        if: runner.os == 'Windows'
+        run: python tests/live.py
+      - name: Unit tests
+        run: python -m pytest -v
+        env:
+          QT_QPA_PLATFORM: offscreen
